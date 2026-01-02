@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Deweloperski - Warsztat</title>
+    <meta name="description" content="Panel Deweloperski - Dashboard Agregacji Wiedzy">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <span class="logo-text">Panel Deweloperski</span>
+                </div>
+                <button class="settings-btn" aria-label="Ustawienia">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Szukaj linków, projektów, notatek..." aria-label="Szukaj">
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-inbox"></i>
+                    <span>Warsztat</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-folder"></i>
+                    <span>Projekty</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-robot"></i>
+                    <span>Centrum AI</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>Ustawienia</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Awatar Użytkownika">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Alex Dev</span>
+                        <div class="user-status">
+                            <span class="status-indicator online"></span>
+                            <i class="fab fa-discord"></i>
+                        </div>
+                    </div>
+                </div>
+                <button class="logout-btn" aria-label="Wyloguj">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT - SANDBOX ==================== -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="page-title">
+                    <span class="title-icon">📦</span>
+                    Warsztat: Agregacja Wiedzy
+                </h1>
+                <button class="new-entry-btn">
+                    <span>Nowy Wpis</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+            </header>
+
+            <div class="kanban-board">
+                <!-- Column 1: Inbox/Untriaged -->
+                <div class="kanban-column" data-column="inbox">
+                    <div class="column-header">
+                        <h2 class="column-title">Inbox / Do Przejrzenia</h2>
+                        <span class="card-count">3</span>
+                    </div>
+                    <div class="cards-container">
+                        <!-- Karty generowane przez JS -->
+                    </div>
+                </div>
+
+                <!-- Column 2: Categorized -->
+                <div class="kanban-column" data-column="categorized">
+                    <div class="column-header">
+                        <h2 class="column-title">Skategoryzowane</h2>
+                        <span class="card-count">3</span>
+                    </div>
+                    <div class="cards-container">
+                        <!-- Karty generowane przez JS -->
+                    </div>
+                </div>
+
+                <!-- Column 3: Archived/Done -->
+                <div class="kanban-column" data-column="archived">
+                    <div class="column-header">
+                        <h2 class="column-title">Archiwum / Gotowe</h2>
+                        <span class="card-count">1</span>
+                    </div>
+                    <div class="cards-container">
+                        <!-- Karty generowane przez JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== RIGHT SIDEBAR ==================== -->
+        <aside class="right-panel">
+            <!-- GitHub Integration Section -->
+            <section class="panel-section github-section">
+                <header class="section-header">
+                    <div class="section-title">
+                        <i class="fab fa-github"></i>
+                        <span>Integracja GitHub</span>
+                    </div>
+                    <button class="sync-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Synchronizuj</span>
+                    </button>
+                </header>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Aktualne Projekty</h3>
+                    <div class="project-list">
+                        <!-- Projekty generowane przez JS -->
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Status Wdrożenia</h3>
+                    <div class="deployment-list">
+                        <div class="deployment-item">
+                            <div class="deployment-info">
+                                <i class="fas fa-check-circle success"></i>
+                                <span>Staging-v1.2.0</span>
+                            </div>
+                            <div class="deployment-meta">
+                                <span class="deploy-date">Cze 2021, 10:29:45</span>
+                                <span class="status-badge success">Sukces</span>
+                            </div>
+                        </div>
+                        <div class="deployment-item">
+                            <div class="deployment-info">
+                                <i class="fas fa-check-circle success"></i>
+                                <span>Production-v1.1.0</span>
+                            </div>
+                            <div class="deployment-meta">
+                                <span class="status-badge success">Sukces</span>
+                            </div>
+                        </div>
+                        <div class="deployment-item">
+                            <div class="deployment-info">
+                                <i class="fas fa-times-circle failed"></i>
+                                <span>Staging-v1.1.1</span>
+                            </div>
+                            <div class="deployment-meta">
+                                <a href="#" class="error-link">Log błędu</a>
+                                <span class="status-badge failed">Błąd</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Analysis Hub Section -->
+            <section class="panel-section ai-section">
+                <header class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-brain"></i>
+                        <span>Centrum Analizy AI</span>
+                    </div>
+                </header>
+                <p class="section-subtitle">Sugestie i Podsumowania</p>
+
+                <div class="ai-cards">
+                    <!-- Dynamic Content Loaded by JS -->
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Supabase Config -->
+    <script src="scripts/config.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>
